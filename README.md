@@ -6,7 +6,7 @@ A collaborative project management platform built with React, TypeScript, Expres
 
 ## Application preview
 
-![TeamSpace dashboard](dashboard%20%281%29.png)
+![TeamSpace dashboard](docs/screenshots/teamspace-dashboard.png)
 
 Dashboard captured during the successful CI #2 multi-user Playwright test.
 
