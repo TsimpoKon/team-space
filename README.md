@@ -29,7 +29,7 @@ docker compose up --build
 Open http://localhost:8080. Register, create a workspace, then create tasks. Register another user in a separate browser session and add that email to the workspace to demonstrate collaboration.
 
 ## Testing
-GitHub Actions on Ubuntu 24.04 runs backend and frontend unit tests, the production build, Docker integration, PostgreSQL-backed permission tests and a two-browser Playwright collaboration test. The browser test captures a dashboard screenshot as an artifact. Results are pending verification.
+GitHub Actions on Ubuntu 24.04 runs backend and frontend unit tests, the production build, Docker integration, PostgreSQL-backed permission tests and a two-browser Playwright collaboration test. The browser test captures a dashboard screenshot as an artifact. CI #2 (commit 52764b8) passed all configured checks, including the two-browser collaboration test.
 
 ## Scope and limitations
 Portfolio MVP, not a production service. Real-time updates refresh workspace data; simultaneous edits use last-write-wins. No email invitations, member removal, persistent sessions, versioned database migrations, distributed socket adapter or production-grade rate limiting. HTTPS and dependency/security review are required before public deployment.
