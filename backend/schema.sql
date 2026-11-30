@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS users(id SERIAL PRIMARY KEY,email TEXT UNIQUE NOT NULL,password TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS workspaces(id SERIAL PRIMARY KEY,name TEXT NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS members(workspace_id INTEGER REFERENCES workspaces(id) ON DELETE CASCADE,user_id INTEGER REFERENCES users(id),role TEXT NOT NULL CHECK(role IN ('owner','member','viewer')),PRIMARY KEY(workspace_id,user_id));
+CREATE TABLE IF NOT EXISTS tasks(id SERIAL PRIMARY KEY,workspace_id INTEGER NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,title TEXT NOT NULL,description TEXT NOT NULL DEFAULT '',status TEXT NOT NULL DEFAULT 'todo' CHECK(status IN ('todo','progress','review','done')),priority TEXT NOT NULL DEFAULT 'medium' CHECK(priority IN ('low','medium','high')),assignee_id INTEGER,due_date DATE,created_at TIMESTAMPTZ NOT NULL DEFAULT now(),FOREIGN KEY(workspace_id,assignee_id) REFERENCES members(workspace_id,user_id));
+CREATE INDEX IF NOT EXISTS tasks_workspace_idx ON tasks(workspace_id);
