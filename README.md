@@ -4,6 +4,12 @@
 
 A collaborative project management platform built with React, TypeScript, Express, PostgreSQL and Socket.IO.
 
+## Application preview
+
+![TeamSpace dashboard](dashboard%20%281%29.png)
+
+Dashboard captured during the successful CI #2 multi-user Playwright test.
+
 ## Features
 - Multiple workspaces with owner, member and viewer permissions
 - Four-stage Kanban board with drag-and-drop and keyboard-accessible status selectors
