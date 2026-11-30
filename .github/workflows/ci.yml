@@ -1,0 +1,41 @@
+name: CI
+on: [push, pull_request]
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    env:
+      DB_PASSWORD: ciDisposablePassword123
+      JWT_SECRET: ci-only-secret-not-for-production-12345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install && npm test
+        working-directory: backend
+      - run: npm install && npm test && npm run build
+        working-directory: frontend
+      - run: docker compose up -d --build
+      - run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8080/api/health; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - run: node --test integration/permissions.test.mjs
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run test:e2e
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-test-results
+          path: frontend/test-results
+      - run: docker compose logs
+        if: failure()
+      - run: docker compose down -v
+        if: always()
